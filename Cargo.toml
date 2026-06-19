@@ -1,0 +1,41 @@
+[package]
+name = "pdf-app-core"
+version = "0.1.0"
+edition = "2021"
+description = "Shared, platform-agnostic application core for the Rust pdf-core desktop & mobile editors. UI components, document session, viewport model, render service, and the Claude-inspired design system."
+license = "UNLICENSED"
+repository = "ssh://git@github.com/D144679076-cmd/pdf-app-core.git"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+# The native PDF engine. Consumed as a normal Rust crate (no WASM, no FFI).
+# Relative path assumes this crate is a submodule sibling of the engine inside
+# the pdfEditor root: pdfEditor/{pdf-app-core, pdf-editor-rust-core}.
+pdf-core = { path = "../pdf-editor-rust-core", features = [
+    "render",
+    "writer",
+    "forms",
+    "crypto",
+    "signatures",
+    "search",
+] }
+
+# UI layer. `dioxus` core only here — each app pulls the desktop/mobile renderer.
+dioxus = "0.6"
+
+# PNG encoding for the pdfpage:// render protocol (RGBA -> PNG).
+png = "0.17"
+
+log = "0.4"
+
+[features]
+default = []
+# When set, the shared components register desktop-flavoured asset paths.
+desktop = []
+# When set, components switch to mobile bottom-sheet layouts.
+mobile = []
+
+[dev-dependencies]
+pretty_assertions = "1"
