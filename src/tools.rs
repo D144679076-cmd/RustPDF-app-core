@@ -19,9 +19,10 @@ pub enum AnnotKind {
 }
 
 /// The active editor tool.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tool {
     /// Default: select/copy text, click links, pick annotations.
+    #[default]
     Select,
     /// Hand tool — drag to pan the page.
     Pan,
@@ -35,12 +36,6 @@ pub enum Tool {
     Sign,
     /// Page organiser (rotate, delete, reorder, extract).
     Pages,
-}
-
-impl Default for Tool {
-    fn default() -> Self {
-        Tool::Select
-    }
 }
 
 impl Tool {

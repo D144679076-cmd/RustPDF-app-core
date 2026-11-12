@@ -73,7 +73,11 @@ impl Viewport {
     /// # Parameters
     /// - `direction`: positive to zoom in, negative to zoom out.
     pub fn zoomed(self, direction: i32) -> Self {
-        let delta = if direction >= 0 { ZOOM_STEP } else { -ZOOM_STEP };
+        let delta = if direction >= 0 {
+            ZOOM_STEP
+        } else {
+            -ZOOM_STEP
+        };
         Self {
             scale: Self::clamp_scale(self.scale + delta),
             fit: FitMode::Actual,

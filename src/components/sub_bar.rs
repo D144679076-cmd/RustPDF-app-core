@@ -12,6 +12,10 @@ use dioxus::prelude::*;
 
 use crate::viewport::{FitMode, Viewport, MAX_SCALE, MIN_SCALE};
 
+// `eval` lives under the `document` module in dioxus 0.6 — not re-exported
+// at the prelude root.
+use dioxus::document::eval;
+
 use super::top_bar::Icon;
 
 /// Page navigator + zoom bar displayed below the [`super::TopBar`].
@@ -89,7 +93,7 @@ pub fn SubBar(
                     title: "Zoom out (Ctrl+−)",
                     disabled: vp.scale <= MIN_SCALE,
                     onclick: move |_| {
-                        viewport.set((*viewport.read()).zoomed(-1));
+                        viewport.with_mut(|v| *v = v.zoomed(-1));
                     },
                     Icon { name: "minus" }
                 }
@@ -115,7 +119,7 @@ pub fn SubBar(
                     title: "Zoom in (Ctrl++)",
                     disabled: vp.scale >= MAX_SCALE,
                     onclick: move |_| {
-                        viewport.set((*viewport.read()).zoomed(1));
+                        viewport.with_mut(|v| *v = v.zoomed(1));
                     },
                     Icon { name: "plus" }
                 }

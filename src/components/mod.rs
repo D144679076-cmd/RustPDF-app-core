@@ -20,14 +20,14 @@
 mod page_view;
 mod rails;
 mod sub_bar;
-mod top_bar;
 mod tools_panel;
+mod top_bar;
 
 pub use page_view::PageView;
 pub use rails::{LeftPanel, LeftRail, LeftRailTab};
 pub use sub_bar::SubBar;
-pub use top_bar::TopBar;
 pub use tools_panel::ToolsPanel;
+pub use top_bar::TopBar;
 
 use dioxus::prelude::*;
 
@@ -71,15 +71,19 @@ pub fn EditorShell(
                 first_page_size,
             }
             div { class: "editor-body",
-                LeftRail { page_count, current_page, revision }
+                // LeftRail is prop-free (its expandable panel comes in D1);
+                // page tracking lives in the SubBar / PageView props above.
+                LeftRail {}
                 main {
                     class: "canvas-area",
                     // Ctrl+wheel: zoom in/out without scrolling the page list.
                     onwheel: move |e: WheelEvent| {
                         if e.modifiers().ctrl() {
                             e.prevent_default();
-                            let dir = if e.data().delta().y() > 0.0 { -1i32 } else { 1i32 };
-                            viewport.set((*viewport.read()).zoomed(dir));
+                            // WheelDelta is an enum (Pixels/Lines/Pages);
+                            // strip_units() gives a unit-agnostic Vector3D.
+                            let dir = if e.data().delta().strip_units().y > 0.0 { -1i32 } else { 1i32 };
+                            viewport.with_mut(|v| *v = v.zoomed(dir));
                         }
                     },
                     PageView {
