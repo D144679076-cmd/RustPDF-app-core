@@ -13,7 +13,7 @@ crate-type = ["rlib"]
 # The native PDF engine. Consumed as a normal Rust crate (no WASM, no FFI).
 # Relative path assumes this crate is a submodule sibling of the engine inside
 # the pdfEditor root: pdfEditor/{pdf-app-core, pdf-editor-rust-core}.
-pdf-core = { path = "../pdf-editor-rust-core", features = [
+pdf-core = { package = "rectopdf", path = "../pdf-editor-rust-core", features = [
     "render",
     "writer",
     "forms",
